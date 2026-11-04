@@ -276,3 +276,22 @@ p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}
 @media (hover:none){
   .course:hover,.fact:hover,.team:hover,.service:hover,.partner:hover,.mode:hover,.mini:hover,.btn-navy:hover,.btn-line:hover{transform:none}
 }
+
+/* ===== home banner slider ===== */
+.banner-slider{padding:0;background:#071433}
+.banner-slider .carousel-item{overflow:hidden;background:#071433}
+.banner-slider .carousel-item a{display:block}
+.slide-img{display:block;width:100%;height:auto}
+.slide-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;font-size:1.2rem;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:.3s}
+.carousel-control-prev:hover .slide-btn,.carousel-control-next:hover .slide-btn{background:var(--maroon);color:#fff;transform:scale(1.1)}
+.carousel-control-prev,.carousel-control-next{width:9%;opacity:1}
+.banner-slider .carousel-indicators{margin-bottom:.6rem}
+.banner-slider .carousel-indicators [data-bs-target]{width:10px;height:10px;border-radius:50%;border:0;background:#fff;opacity:.5;margin:0 5px;transition:.3s}
+.banner-slider .carousel-indicators .active{opacity:1;width:28px;border-radius:10px;background:#e9a2b0}
+@media (max-width:767.98px){
+  /* crop to the text side so the words stay readable on phones */
+  .slide-img{width:170%;max-width:none}
+  .slide-btn{width:34px;height:34px;font-size:.95rem}
+  .carousel-control-prev,.carousel-control-next{width:14%}
+  .banner-slider .carousel-indicators{margin-bottom:.2rem}
+}
