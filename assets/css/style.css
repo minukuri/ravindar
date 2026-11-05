@@ -29,7 +29,7 @@ a{text-decoration:none}
 .brand-mark::after{content:"M";position:absolute;right:5px;bottom:2px;font-size:.95rem;color:#e9a2b0;font-style:italic}
 .brand-text{line-height:1.1;font-weight:800;color:var(--navy);font-size:1.15rem}
 .brand-text small{display:block;font-weight:500;font-size:.62rem;color:var(--maroon);letter-spacing:.04em}
-.nav-link{color:var(--ink);font-weight:500;position:relative;padding:.6rem .9rem!important;font-size: 14px;}
+.nav-link{color:var(--ink);font-weight:500;position:relative;padding:.6rem .9rem!important}
 .nav-link::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.3rem;height:2px;background:var(--maroon);transform:scaleX(0);transform-origin:left;transition:.3s}
 .nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
 .nav-link:hover,.nav-link.active{color:var(--navy)}
@@ -277,11 +277,12 @@ p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}
   .course:hover,.fact:hover,.team:hover,.service:hover,.partner:hover,.mode:hover,.mini:hover,.btn-navy:hover,.btn-line:hover{transform:none}
 }
 
-/* ===== home banner slider ===== */
+/* ===== home banner slider (responsive) ===== */
 .banner-slider{padding:0;background:#071433}
-.banner-slider .carousel-item{overflow:hidden;background:#071433}
-.banner-slider .carousel-item a{display:block}
-.slide-img{display:block;width:100%;height:auto}
+.banner-slider .carousel-item{overflow:hidden;background:#071433;aspect-ratio:1857/428}   /* desktop/tablet: whole banner */
+.banner-slider .carousel-item a{display:block;width:100%;height:100%}
+/* !important so any inline width/height on the <img> can't break the layout */
+.banner-slider .slide-img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;object-position:left center}
 .slide-btn{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);display:grid;place-items:center;font-size:1.2rem;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:.3s}
 .carousel-control-prev:hover .slide-btn,.carousel-control-next:hover .slide-btn{background:var(--maroon);color:#fff;transform:scale(1.1)}
 .carousel-control-prev,.carousel-control-next{width:9%;opacity:1}
@@ -289,9 +290,11 @@ p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}
 .banner-slider .carousel-indicators [data-bs-target]{width:10px;height:10px;border-radius:50%;border:0;background:#fff;opacity:.5;margin:0 5px;transition:.3s}
 .banner-slider .carousel-indicators .active{opacity:1;width:28px;border-radius:10px;background:#e9a2b0}
 @media (max-width:767.98px){
-  /* crop to the text side so the words stay readable on phones */
-  .slide-img{max-width:100%;}
-  .slide-btn{width:34px;height:34px;font-size:.95rem}
-  .carousel-control-prev,.carousel-control-next{width:14%}
-  .banner-slider .carousel-indicators{margin-bottom:.2rem}
+  /* phones: fixed shape that crops to the text side (left ~60%) at every phone width */
+  .banner-slider .carousel-item{aspect-ratio:2.6/1}
+  .slide-btn{width:32px;height:32px;font-size:.9rem}
+  .carousel-control-prev,.carousel-control-next{width:13%}
+  .banner-slider .carousel-indicators{margin-bottom:.1rem}
+  .banner-slider .carousel-indicators [data-bs-target]{width:8px;height:8px}
+  .banner-slider .carousel-indicators .active{width:20px}
 }
