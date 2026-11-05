@@ -290,7 +290,7 @@ p,h1,h2,h3,h4,h5,h6{overflow-wrap:break-word}
 .banner-slider .carousel-indicators .active{opacity:1;width:28px;border-radius:10px;background:#e9a2b0}
 @media (max-width:767.98px){
   /* crop to the text side so the words stay readable on phones */
-  .slide-img{width:170%;max-width:none}
+  .slide-img{max-width:100%;}
   .slide-btn{width:34px;height:34px;font-size:.95rem}
   .carousel-control-prev,.carousel-control-next{width:14%}
   .banner-slider .carousel-indicators{margin-bottom:.2rem}
