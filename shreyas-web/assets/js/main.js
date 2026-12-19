@@ -129,9 +129,9 @@
   /* ---------- stacked service cards ---------- */
   var cards = q('.s-card');
   cards.forEach(function (c, i) {
-    if (i === cards.length - 1 || innerWidth < 769) return;
+    if (i === cards.length - 1) return;
     gsap.to(c, {
-      scale: .92, opacity: .75, ease: 'none',
+      scale: innerWidth < 769 ? .95 : .92, ease: 'none',
       scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 15%', scrub: true }
     });
   });
